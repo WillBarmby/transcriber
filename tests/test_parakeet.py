@@ -4,7 +4,9 @@ from typing import Any
 
 import pytest
 
+from tranpro.transcription import parakeet
 from tranpro.transcription.models import (
+    TranscriptionError,
     TranscriptionEvent,
     TranscriptionProgress,
     TranscriptSegmentFinalized,
@@ -160,3 +162,17 @@ def test_parakeet_streams_only_stable_sentences_then_returns_final_result(
 def test_parakeet_live_rejects_nonpositive_chunk_duration() -> None:
     with pytest.raises(ValueError, match="chunk_duration > 0"):
         ParakeetMLXProvider(live=True, chunk_duration=0)
+
+
+def test_parakeet_reports_missing_ffmpeg_before_loading_model(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    loaded: list[str] = []
+    module = SimpleNamespace(from_pretrained=loaded.append)
+    monkeypatch.setattr(parakeet.importlib, "import_module", lambda _: module)
+    monkeypatch.setattr(parakeet.shutil, "which", lambda _: None)
+
+    with pytest.raises(TranscriptionError, match="brew install ffmpeg"):
+        ParakeetMLXProvider().transcribe(tmp_path / "audio.m4a")
+
+    assert loaded == []
