@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import shutil
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,9 +27,15 @@ def _default_loader(model_name: str) -> Any:
         module = importlib.import_module("parakeet_mlx")
     except ImportError as error:
         raise TranscriptionError(
-            "Parakeet MLX is not installed. Install it with "
-            "`pip install 'tranpro[local]'`."
+            "Parakeet MLX is not installed. It requires an Apple Silicon Mac; "
+            "reinstall tranpro there with `pip install --force-reinstall tranpro`."
         ) from error
+    # Check before from_pretrained so a missing tool fails before the download.
+    if shutil.which("ffmpeg") is None:
+        raise TranscriptionError(
+            "ffmpeg is required to read audio files but was not found on your "
+            "PATH. Install it with `brew install ffmpeg`."
+        )
     return module.from_pretrained(model_name)
 
 
@@ -37,8 +44,8 @@ def _default_audio_loader(path: Path, sample_rate: int) -> Any:
         audio_module = importlib.import_module("parakeet_mlx.audio")
     except ImportError as error:
         raise TranscriptionError(
-            "Parakeet MLX is not installed. Install it with "
-            "`pip install 'tranpro[local]'`."
+            "Parakeet MLX is not installed. It requires an Apple Silicon Mac; "
+            "reinstall tranpro there with `pip install --force-reinstall tranpro`."
         ) from error
     return audio_module.load_audio(path, sample_rate)
 

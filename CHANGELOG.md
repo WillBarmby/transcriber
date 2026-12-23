@@ -3,7 +3,19 @@
 All notable changes to tranpro are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
-## 0.2.0a1 - Unreleased
+## Unreleased
+
+### Fixed
+
+- A missing ffmpeg is reported, with the install command, before the speech model
+  downloads.
+- The error for a missing Parakeet install no longer names a nonexistent extra.
+
+### Removed
+
+- Unused font files left over from the previous implementation.
+
+## 0.2.0a1 - 2026-11-04
 
 Second public alpha.
 
