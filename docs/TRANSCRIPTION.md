@@ -6,9 +6,12 @@ On Apple Silicon, the default profile uses Parakeet MLX with
 `mlx-community/parakeet-tdt-0.6b-v3`:
 
 ```shell
+brew install ffmpeg
 python -m pip install tranpro
 tp podcast.m4a
 ```
+
+ffmpeg reads the audio file.
 
 The first run downloads the model through Hugging Face. Later runs use the
 provider-managed cache. Parakeet handles long recordings with 120-second chunks
