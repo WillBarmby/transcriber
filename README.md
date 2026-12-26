@@ -1,40 +1,43 @@
 # tranpro
 
-`tranpro` is becoming a local-first transcript library with a straightforward
-one-shot command-line workflow:
+`tranpro` turns audio recordings into searchable, timestamped transcripts on
+your own Mac. Transcription runs locally, so your audio never leaves the
+computer. You can also summarize a transcript or publish it to Google Docs.
 
 ```text
 audio -> durable transcript -> optional summary -> optional Google Doc
 ```
 
-The Python distribution and import package are named `tranpro`; the command is
-the shorter `tp`.
-
-The current development branch provides local transcription, a persistent
-transcript library, explicit summarization, and optional Google Docs publication.
+The package is named `tranpro`; the command is the shorter `tp`.
 
 ## Installation
 
-tranpro currently targets Python 3.11 or newer on Apple Silicon Macs. Install
-the CLI and its local Parakeet backend with one command:
+You need an Apple Silicon Mac running macOS 14 or newer.
 
 ```shell
-python3 -m pip install tranpro
-tp --version
+brew install WillBarmby/tap/tranpro
 tp recording.m4a
 ```
 
-Install the optional local speaker diarization backend with:
+This writes `recording.transcript.md` beside the recording and saves the
+transcript to a searchable library. The first run downloads the speech model
+from Hugging Face; later runs reuse it.
+
+### Install with pip or pipx
+
+With Python 3.11 or newer, install ffmpeg, which tranpro uses to read audio,
+and then the package:
 
 ```shell
-python3 -m pip install 'tranpro[diarization]'
+brew install ffmpeg
+pipx install tranpro
 ```
 
-For a managed global command, use `pipx install 'tranpro[diarization]'`.
+The Homebrew install includes speaker diarization. With pipx, ask for it:
+`pipx install 'tranpro[diarization]'`.
 
-The first transcription downloads the model from Hugging Face and caches it for
-later runs. Parakeet MLX is installed automatically only on Apple Silicon;
-other platforms receive the portable CLI and database without that dependency.
+Other platforms receive the portable CLI and database without local Parakeet
+transcription.
 
 This is an alpha release: the transcript database is designed to persist, but
 commands and configuration may still change before 1.0.
